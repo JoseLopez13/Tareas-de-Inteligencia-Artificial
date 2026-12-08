@@ -11,7 +11,7 @@ A diferencia de un chatbot convencional, el sistema ancla cada respuesta exclusi
 
 ## 🎥 Video de Demostración
 
-* **Enlace en YouTube:** [Ver demostración completa de Craft RAG](https://1drv.ms/v/c/ed61dec6ead6db5f/IQBwYfWFtv2aTLMR1SKNU38pAYlll20kQHhVKVMPtmDAza0?e=2uYW9Z)
+* **Enlace del video:** [Ver demostración completa de Craft RAG](https://1drv.ms/v/c/ed61dec6ead6db5f/IQBwYfWFtv2aTLMR1SKNU38pAYlll20kQHhVKVMPtmDAza0?e=2uYW9Z)
 * **Contenido del video:**
   1. Consulta en **Streamlit** (`http://localhost:8501`) mostrando la receta generada, renderizado de mesa 3×3, citas `[1]` y puntajes de similitud (*scores*).
   2. Validación de la misma consulta directamente en **FastAPI Swagger** (`http://127.0.0.1:8000/docs` mediante `POST /query`).
