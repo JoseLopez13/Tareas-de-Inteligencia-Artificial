@@ -11,7 +11,7 @@ A diferencia de un chatbot convencional, el sistema ancla cada respuesta exclusi
 
 ## 🎥 Video de Demostración
 
-* **Enlace en YouTube:** [Ver demostración completa de Craft RAG](https://youtu.be/tu-enlace-de-youtube)
+* **Enlace en YouTube:** [Ver demostración completa de Craft RAG](https://1drv.ms/v/c/ed61dec6ead6db5f/IQBwYfWFtv2aTLMR1SKNU38pAYlll20kQHhVKVMPtmDAza0?e=2uYW9Z)
 * **Contenido del video:**
   1. Consulta en **Streamlit** (`http://localhost:8501`) mostrando la receta generada, renderizado de mesa 3×3, citas `[1]` y puntajes de similitud (*scores*).
   2. Validación de la misma consulta directamente en **FastAPI Swagger** (`http://127.0.0.1:8000/docs` mediante `POST /query`).
@@ -85,33 +85,51 @@ El sistema opera bajo una arquitectura desacoplada cliente-servidor dividida en 
 ## 4. Instalación y Ejecución
 
 ### 1. Crear entorno virtual (`venv`) e instalar dependencias
+
+**En Windows (PowerShell):**
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
+**En Windows (Git Bash):**
+```bash
+python -m venv venv
+source venv/Scripts/activate
+pip install -r requirements.txt
+```
+
+**En Linux / macOS:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
 ### 2. Crear `.env` y exportar la clave
 Copia la plantilla `.env.example` (este archivo no se sube a Git):
-```powershell
-copy .env.example .env
-```
+* **Windows (PowerShell / CMD):** `copy .env.example .env`
+* **Linux / macOS / Git Bash:** `cp .env.example .env`
+
 Edita `.env` con tu clave de Google AI Studio:
 ```env
 GOOGLE_API_KEY=tu_clave_de_google_ai_studio
 GEMINI_MODEL=gemini-3.5-flash-lite
 EMBEDDING_MODEL=gemini-embedding-001
 ```
-*(Opcional en sesión de PowerShell: `$env:GOOGLE_API_KEY="tu_clave"`).*
+*(Opcional en sesión de PowerShell: `$env:GOOGLE_API_KEY="tu_clave"`, o en Bash: `export GOOGLE_API_KEY="tu_clave"`).*
 
 ### 3. Levantar API (FastAPI) y UI (Streamlit)
 En la **Terminal 1** (con `venv` activo), levanta FastAPI para indexar el corpus y servir la API:
-```powershell
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
+> **Nota sobre el primer arranque:** Como la carpeta `chroma/` se genera localmente y no se incluye en el repositorio, la primera vez que ejecutes `uvicorn` el servidor tardará entre **1 y 2 minutos** mientras vectoriza los **138 chunks** y realiza pausas automáticas por el límite de tokens por minuto de la capa gratuita de la API antes de abrir el puerto `8000`. Los arranques posteriores serán inmediatos.
+
 En una **Terminal 2** (con `venv` activo), levanta la interfaz web:
-```powershell
+```bash
 streamlit run ui/streamlit_app.py
 ```
 * **Interfaz de usuario (Streamlit):** `http://localhost:8501`
